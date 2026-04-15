@@ -18,12 +18,12 @@ public class Book {
     private String author;
 
     @Column(nullable = false)
-    private String price;
+    private Double price;
 
     public Book() {
     }
 
-    public Book(Long id, String title, String author, String price) {
+    public Book(Long id, String title, String author, Double price) {
         this.id = id;
         this.title = title;
         this.author = author;
@@ -55,11 +55,11 @@ public class Book {
         this.author = author;
     }
 
-    public String getPrice() {
+    public Double getPrice() {
         return price;
     }
 
-    public void setPrice(String price) {
+    public void setPrice(Double price) {
         this.price = price;
     }
 }
