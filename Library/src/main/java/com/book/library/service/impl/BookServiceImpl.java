@@ -1,5 +1,7 @@
 package com.book.library.service.impl;
 
+import com.book.library.dto.BookDTO;
+import com.book.library.dto.CreateBookRequest;
 import com.book.library.entity.Book;
 import com.book.library.repository.BookRepository;
 import com.book.library.service.interfaces.BookService;
@@ -17,24 +19,46 @@ public class BookServiceImpl implements BookService {
     }
 
     @Override
-    public Book create(Book book) {
-        return bookRepository.save(book);
+    public BookDTO create(CreateBookRequest request) {
+
+        Book book = new Book();
+        book.setTitle(request.getTitle());
+        book.setAuthor(request.getAuthor());
+        book.setPrice(request.getPrice());
+
+        Book saved = bookRepository.save(book);
+
+        return mapToDTO(saved);
     }
 
     @Override
-    public List<Book> getAll() {
-        return bookRepository.findAll();
+    public List<BookDTO> getAll() {
+        return bookRepository.findAll()
+                .stream()
+                .map(this::mapToDTO)
+                .toList();
     }
 
     @Override
-    public Book getById(Long id) {
-        return bookRepository.findById(id)
+    public BookDTO getById(Long id) {
+        Book book = bookRepository.findById(id)
                 .orElseThrow(()-> new RuntimeException("Book not found!"));
+
+        return mapToDTO(book);
     }
 
     @Override
     public void delete(Long id) {
         bookRepository.deleteById(id);
 
+    }
+
+    public BookDTO mapToDTO(Book book) {
+        BookDTO dto = new BookDTO();
+        dto.setId(book.getId());
+        dto.setTitle(book.getTitle());
+        dto.setAuthor(book.getAuthor());
+        dto.setPrice(book.getPrice());
+        return dto;
     }
 }
