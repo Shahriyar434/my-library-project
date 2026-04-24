@@ -3,6 +3,7 @@ package com.book.library.service.impl;
 import com.book.library.dto.BookDTO;
 import com.book.library.dto.CreateBookRequest;
 import com.book.library.entity.Book;
+import com.book.library.exception.BookNotFoundException;
 import com.book.library.repository.BookRepository;
 import com.book.library.service.interfaces.BookService;
 import org.springframework.stereotype.Service;
@@ -42,7 +43,7 @@ public class BookServiceImpl implements BookService {
     @Override
     public BookDTO getById(Long id) {
         Book book = bookRepository.findById(id)
-                .orElseThrow(()-> new RuntimeException("Book not found!"));
+                .orElseThrow(()-> new BookNotFoundException("Book not found!"));
 
         return mapToDTO(book);
     }
