@@ -1,6 +1,7 @@
 package com.book.library.dto;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
 public class CreateBookRequest {
@@ -11,7 +12,7 @@ public class CreateBookRequest {
     @NotBlank(message = "Author cannot be empty!")
     private String author;
 
-    @NotBlank(message = "Price is required!")
+    @NotNull(message = "Price is required!")
     @Positive(message = "Price must be greater than 0!")
     private Double price;
 
